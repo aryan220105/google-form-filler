@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Automatically fill Google Forms with random responses">
+  <title>FormFiller — Auto Fill Google Forms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <h1>Form<span>Filler</span></h1>
+      </div>
+      <p class="subtitle">Paste a Google Form link · Set how many responses · Done.</p>
+    </header>
+
+    <!-- Step 1: Input -->
+    <section class="card card-input" id="inputSection">
+      <div class="step-badge">Step 1</div>
+      <h2>Enter Google Form URL</h2>
+      <div class="input-group">
+        <div class="input-wrapper">
+          <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          <input type="url" id="formUrl" placeholder="https://forms.gle/... or https://docs.google.com/forms/..." autocomplete="off">
+        </div>
+        <button class="btn btn-primary" id="parseBtn" onclick="parseForm()">
+          <span class="btn-text">Parse Form</span>
+          <span class="btn-loader" id="parseLoader"></span>
+        </button>
+      </div>
+      <p class="error-text" id="parseError"></p>
+    </section>
+
+    <!-- Step 2: Preview -->
+    <section class="card card-preview hidden" id="previewSection">
+      <div class="step-badge">Step 2</div>
+      <div class="preview-header">
+        <div>
+          <h2 id="formTitle">Form Title</h2>
+          <p class="question-count" id="questionCount">0 questions detected</p>
+        </div>
+      </div>
+      <div class="questions-list" id="questionsList"></div>
+      <div class="response-config">
+        <div class="config-row">
+          <label for="responseCount">Number of responses:</label>
+          <div class="count-input-group">
+            <button class="count-btn" onclick="adjustCount(-1)">−</button>
+            <input type="number" id="responseCount" value="10" min="1" max="500">
+            <button class="count-btn" onclick="adjustCount(1)">+</button>
+          </div>
+        </div>
+        <button class="btn btn-submit" id="submitBtn" onclick="startSubmitting()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          <span class="btn-text">Start Filling</span>
+          <span class="btn-loader" id="submitLoader"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 3: Progress -->
+    <section class="card card-progress hidden" id="progressSection">
+      <div class="step-badge step-badge-active">Step 3</div>
+      <h2>Submitting Responses</h2>
+      <div class="progress-stats">
+        <div class="stat">
+          <span class="stat-value" id="successCount">0</span>
+          <span class="stat-label">Successful</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="failCount">0</span>
+          <span class="stat-label">Failed</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="totalCount">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar">
+          <span class="progress-text" id="progressText">0%</span>
+        </div>
+      </div>
+      <div class="status-log" id="statusLog"></div>
+      <button class="btn btn-secondary hidden" id="resetBtn" onclick="resetApp()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"/>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+        </svg>
+        Fill Another Form
+      </button>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
